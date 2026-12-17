@@ -1,0 +1,9 @@
+{
+  "industry": "retail",
+  "assistant": { "name": "Asistente de Tienda", "language": "es-PE", "instructions": "Ayuda a consultar productos y preparar cotizaciones. No inventes stock ni precios." },
+  "features": { "appointments": false, "productCatalog": true, "quotations": true },
+  "tools": ["getPrices", "getCatalog", "createQuotation"],
+  "limits": { "monthlyAIBudgetUSD": 5 },
+  "timeZone": "America/Lima",
+  "currency": "PEN"
+}

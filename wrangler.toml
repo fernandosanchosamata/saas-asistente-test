@@ -1,0 +1,43 @@
+name = "saas-asistente-mvp"
+main = "src/index.ts"
+compatibility_date = "2026-05-01"
+compatibility_flags = ["nodejs_compat"]
+
+[assets]
+directory = "./dist/frontend"
+binding = "ASSETS"
+run_worker_first = true
+
+[[d1_databases]]
+binding = "DB"
+database_name = "saas_asistente_mvp"
+database_id = "00000000-0000-0000-0000-000000000001"
+
+[vars]
+AI_MODE = "mock"
+DEV_MODE = "0"
+BILLING_MODE = "mock"
+CHANNEL_MODE = "mock"
+
+[[queues.producers]]
+binding = "JOBS"
+queue = "saas-jobs-local"
+
+[[queues.consumers]]
+queue = "saas-jobs-local"
+max_batch_size = 1
+max_retries = 5
+dead_letter_queue = "saas-failures-local"
+
+# El UUID es solo para desarrollo local. Crear D1 propia antes de publicar.
+
+[observability]
+enabled = true
+head_sampling_rate = 1
+
+[observability.traces]
+enabled = true
+head_sampling_rate = 0.1
+
+[triggers]
+crons = ["* * * * *"]

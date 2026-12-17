@@ -1,0 +1,42 @@
+# Copy to an ignored deployment configuration and replace identifiers after
+# provisioning dedicated resources. This example is never deployed by scripts.
+name = "saas-asistente-v1"
+main = "src/index.ts"
+compatibility_date = "2026-05-01"
+compatibility_flags = ["nodejs_compat"]
+
+[assets]
+directory = "./dist/frontend"
+binding = "ASSETS"
+run_worker_first = true
+
+[[d1_databases]]
+binding = "DB"
+database_name = "REPLACE_WITH_DEDICATED_DATABASE"
+database_id = "REPLACE_WITH_DATABASE_UUID"
+migrations_dir = "migrations"
+
+[[queues.producers]]
+binding = "JOBS"
+queue = "saas-v1-jobs"
+
+[[queues.consumers]]
+queue = "saas-v1-jobs"
+max_batch_size = 1
+max_retries = 5
+dead_letter_queue = "saas-v1-failures"
+
+[vars]
+DEV_MODE = "0"
+AI_MODE = "mock"
+CHANNEL_MODE = "zernio"
+BILLING_MODE = "manual"
+# PUBLIC_URL must be the approved HTTPS deployment URL.
+# Install ADMIN_API_KEY, OPENAI_API_KEY, ZERNIO_API_KEY and
+# ZERNIO_WEBHOOK_SECRET with Wrangler Secrets; never put them here.
+
+[triggers]
+crons = ["* * * * *"]
+
+[observability]
+enabled = true

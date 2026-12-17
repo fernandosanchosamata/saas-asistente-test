@@ -1,0 +1,17 @@
+# Solo localhost. Crear secretos nuevos antes de publicar.
+DEV_MODE=1
+ADMIN_API_KEY=demo-admin-local-key
+AI_MODE=mock
+CHANNEL_MODE=mock
+BILLING_MODE=mock
+# AI_MODE=openai
+# OPENAI_API_KEY=
+# OPENAI_MODEL=gpt-4.1-mini
+# MicroUSD per million tokens: set current approved model rates before enabling real AI.
+# AI_INPUT_RATE=
+# AI_OUTPUT_RATE=
+# ZERNIO_API_KEY=
+# ZERNIO_WEBHOOK_SECRET=
+# PUBLIC_URL=https://your-approved-domain.example
+# AI_MODE=openrouter
+# OPENROUTER_API_KEY=

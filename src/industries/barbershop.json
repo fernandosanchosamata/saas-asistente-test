@@ -1,0 +1,9 @@
+{
+  "industry": "barbershop",
+  "assistant": { "name": "Asistente de Barbería", "language": "es-PE", "instructions": "Ayuda con servicios, precios y reservas. No confirmes una cita sin resultado de la herramienta." },
+  "features": { "appointments": true, "productCatalog": false, "quotations": false },
+  "tools": ["getAvailability", "createAppointment", "getPrices"],
+  "limits": { "monthlyAIBudgetUSD": 5 },
+  "timeZone": "America/Lima",
+  "currency": "PEN"
+}

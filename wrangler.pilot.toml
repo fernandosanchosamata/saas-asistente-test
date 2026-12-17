@@ -1,0 +1,33 @@
+name = "saas-asistente-pilot"
+main = "src/index.ts"
+account_id = "f68f54247c2d3d2c9e01e238fb926776"
+compatibility_date = "2026-05-01"
+compatibility_flags = ["nodejs_compat"]
+workers_dev = true
+preview_urls = false
+
+[assets]
+directory = "./dist/frontend"
+binding = "ASSETS"
+run_worker_first = true
+
+[[d1_databases]]
+binding = "DB"
+database_name = "saas_asistente_pilot"
+database_id = "41f198aa-368c-4a42-9fb2-81e39e4e9cf6"
+migrations_dir = "migrations"
+
+[vars]
+AI_MODE = "mock"
+DEV_MODE = "0"
+
+[observability]
+enabled = true
+head_sampling_rate = 1
+
+[observability.traces]
+enabled = true
+head_sampling_rate = 0.1
+
+[triggers]
+crons = ["17 4 * * *"]

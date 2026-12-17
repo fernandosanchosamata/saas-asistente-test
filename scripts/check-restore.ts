@@ -1,0 +1,18 @@
+import { execFileSync } from 'node:child_process';
+import { mkdirSync } from 'node:fs';
+import { resolve } from 'node:path';
+const cli=resolve('node_modules/wrangler/bin/wrangler.js');
+const run=(args:string[])=>execFileSync(process.execPath,[cli,...args],{encoding:'utf8',maxBuffer:16*1024*1024});
+const id=crypto.randomUUID();mkdirSync('.wrangler/recovery',{recursive:true});
+const backup=resolve('.wrangler/recovery/'+id+'.sql');
+const target=resolve('.wrangler/recovery/restore-'+id);
+const query="SELECT (SELECT COUNT(*) FROM tenants) AS tenants,(SELECT COUNT(*) FROM offerings) AS offerings,(SELECT COUNT(*) FROM appointments) AS appointments,(SELECT COUNT(*) FROM conversations) AS conversations";
+const counts=(state?:string)=>JSON.parse(run(['d1','execute','DB','--local',...(state?['--persist-to',state]:[]),'--command',query,'--json']))[0].results;
+const before=counts();
+run(['d1','export','DB','--local','--output',backup]);
+run(['d1','execute','DB','--local','--persist-to',target,'--file',backup]);
+const after=counts(target);
+if(JSON.stringify(before)!==JSON.stringify(after))throw new Error('Restore row counts differ');
+const integrity=JSON.parse(run(['d1','execute','DB','--local','--persist-to',target,'--command','PRAGMA foreign_key_check','--json']))[0].results;
+if(integrity.length)throw new Error('Restored database has foreign key violations');
+console.log(JSON.stringify({restored:true,counts:after,foreignKeys:'ok',backup,target}));
